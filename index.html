@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulador de Pegada Ambiental</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to bottom, #e0f7fa, #ffffff);
+            margin: 0;
+            padding: 0;
+            color: #004d40;
+        }
+
+        header {
+            background-color: #00796b;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        main {
+            max-width: 600px;
+            margin: 30px auto;
+            padding: 20px;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+
+        h2 {
+            text-align: center;
+            color: #00796b;
+        }
+
+        label {
+            display: block;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+        input[type="number"], select {
+            width: 100%;
+            padding: 8px;
+            margin-top: 5px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+
+        button {
+            margin-top: 20px;
+            width: 100%;
+            padding: 10px;
+            border: none;
+            border-radius: 5px;
+            background-color: #00796b;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #004d40;
+        }
+
+        #resultado {
+            margin-top: 20px;
+            font-size: 18px;
+            text-align: center;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Simulador de Pegada Ambiental</h1>
+    <p>Responda algumas perguntas e descubra seu impacto no planeta!</p>
+</header>
+
+<main>
+    <h2>Responda as perguntas</h2>
+    <form id="simuladorForm">
+        <label for="energia">Consumo mensal de energia (kWh):</label>
+        <input type="number" id="energia" min="0" required>
+
+        <label for="transporte">Qual é seu transporte principal?</label>
+        <select id="transporte" required>
+            <option value="">Selecione</option>
+            <option value="carro">Carro</option>
+            <option value="onibus">Ônibus</option>
+            <option value="bicicleta">Bicicleta</option>
+            <option value="a_pé">A pé</option>
+        </select>
+
+        <label for="alimentacao">Qual é sua alimentação predominante?</label>
+        <select id="alimentacao" required>
+            <option value="">Selecione</option>
+            <option value="carnes">Alto consumo de carnes</option>
+            <option value="mista">Alimentação mista</option>
+            <option value="vegetariana">Vegetariana</option>
+        </select>
+
+        <button type="button" onclick="calcularPegada()">Ver Resultado</button>
+    </form>
+
+    <div id="resultado"></div>
+</main>
+
+<script>
+function calcularPegada() {
+    const energia = parseFloat(document.getElementById('energia').value);
+    const transporte = document.getElementById('transporte').value;
+    const alimentacao = document.getElementById('alimentacao').value;
+
+    if (isNaN(energia) || transporte === "" || alimentacao === "") {
+        alert("Por favor, preencha todos os campos!");
+        return;
+    }
+
+    // Base do cálculo
+    let pegada = 0;
+    pegada += energia * 0.5;
+
+    switch(transporte) {
+        case "carro": pegada += 50; break;
+        case "onibus": pegada += 20; break;
+        case "bicicleta":
+        case "a_pé": pegada += 5; break;
+    }
+
+    switch(alimentacao) {
+        case "carnes": pegada += 40; break;
+        case "mista": pegada += 25; break;
+        case "vegetariana": pegada += 10; break;
+    }
+
+    // Mensagem personalizada
+    let mensagem = "";
+    if (pegada < 50) {
+        mensagem = "Sua pegada ambiental é baixa 🌱. Ótimo trabalho!";
+    } else if (pegada < 100) {
+        mensagem = "Sua pegada ambiental é média 🌿. Você pode melhorar alguns hábitos!";
+    } else {
+        mensagem = "Sua pegada ambiental é alta 🌳. Considere mudanças para reduzir seu impacto!";
+    }
+
+    document.getElementById('resultado').innerHTML = 
+        `Sua pegada ambiental é: <strong>${pegada.toFixed(1)}</strong><br>${mensagem}`;
+}
+</script>
+
+</body>
+</html>
